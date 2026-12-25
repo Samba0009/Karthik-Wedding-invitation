@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karthik &amp; Tanuja — Modukuru Family Wedding Invitation</title>
+  <meta
+    name="description"
+    content="You are cordially invited to the auspicious wedding of Chi. Sai Venkata Rahul Karthik & Chi.La.Sow. Durga Lakshmi Tanuja on Friday, 12th February 2027 at 11:03 AM in Hyderabad."
+  />
+
+  <!-- Open Graph / WhatsApp Share Preview -->
+  <meta property="og:title" content="Karthik &amp; Tanuja — Royal Wedding Invitation (12 Feb 2027)" />
+  <meta
+    property="og:description"
+    content="Modukuru family cordially invites you to grace the wedding of Karthik &amp; Tanuja on 12th Feb 2027 at Sri Srinivasa Function Hall, Kothapet, and Vratham &amp; Reception on 13th Feb 2027 at Minerva Grand, Kompally."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/divine-portrait.jpg" />
+
+  <!-- Fonts: Royal Display Serif + Crisp Sans + Authentic Telugu -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Noto+Serif+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="locked lang-en">
+  <!-- Top Shimmering Gold Scroll Progress Thread -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div id="scrollProgressBar" class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Ambient Diya Embers (Back) & Falling Petals / Akshatalu (Front) -->
+  <canvas id="emberCanvas" aria-hidden="true"></canvas>
+  <canvas id="petalCanvas" aria-hidden="true"></canvas>
+
+  <!-- Traditional Entrance Curtain / Carved Temple Doors -->
+  <div id="entranceCurtain" class="entrance-curtain" role="dialog" aria-modal="true" aria-label="Wedding Invitation Reveal">
+    <div class="curtain-door curtain-left" aria-hidden="true">
+      <div class="door-frame">
+        <div class="door-lattice"></div>
+        <div class="door-arch-glow"></div>
+      </div>
+    </div>
+    <div class="curtain-door curtain-right" aria-hidden="true">
+      <div class="door-frame">
+        <div class="door-lattice"></div>
+        <div class="door-arch-glow"></div>
+      </div>
+    </div>
+
+    <!-- Mango Leaf Toranam across top of curtain -->
+    <div class="curtain-toranam" aria-hidden="true">
+      <svg viewBox="0 0 1200 72" preserveAspectRatio="none" class="toranam-svg">
+        <path d="M0,10 Q300,28 600,14 Q900,28 1200,10" fill="none" stroke="#e5c158" stroke-width="4" />
+        <g id="toranamPattern"></g>
+      </svg>
+    </div>
+
+    <div class="curtain-center">
+      <p class="curtain-invocations">
+        <span>శ్రీరస్తు</span>
+        <span class="dot">•</span>
+        <span>శుభమస్తు</span>
+        <span class="dot">•</span>
+        <span>అవిఘ్నమస్తు</span>
+      </p>
+
+      <div class="curtain-seal-wrap">
+        <div class="seal-halo" aria-hidden="true"></div>
+        <div class="seal-ring" aria-hidden="true"></div>
+        <img
+          src="assets/ganesha-medallion.jpg"
+          alt="Lord Ganesha Auspicious Seal"
+          class="curtain-ganesha"
+        />
+      </div>
+
+      <p class="curtain-family-te">మోదుకూరు వారి పెండ్లిపిలుపు</p>
+      <h1 class="curtain-couple">Karthik <span class="amp">&amp;</span> Tanuja</h1>
+      <p class="curtain-date">12 February 2027 • Hyderabad</p>
+
+      <div id="curtainGuestBadge" class="curtain-guest-badge hidden">
+        <span class="guest-label">Cordially Inviting</span>
+        <strong class="guest-name-display"></strong>
+      </div>
+
+      <button id="openInvitationBtn" class="open-invite-btn" type="button">
+        <span class="btn-shine" aria-hidden="true"></span>
+        <span class="btn-text-en">Open Invitation</span>
+        <span class="btn-sep">•</span>
+        <span class="btn-text-te">శుభలేఖ తెరవండి</span>
+      </button>
+
+      <p class="curtain-hint">Tap to part the sacred doors</p>
+    </div>
+  </div>
+
+  <!-- Floating Top Controls -->
+  <header class="floating-controls" aria-label="Invitation controls">
+    <div class="controls-inner">
+      <div class="lang-toggle" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">
+          English
+        </button>
+        <button type="button" class="lang-btn" data-lang="te" aria-pressed="false">
+          తెలుగు
+        </button>
+      </div>
+
+      <div class="brand-mini-crest" aria-hidden="true">K ♥ T</div>
+
+      <div class="action-pills">
+        <button type="button" id="petalToggleBtn" class="icon-pill" title="Shower flower petals" aria-label="Shower flower petals">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 3c2.5 3.5 5 5.5 5 9a5 5 0 0 1-10 0c0-3.5 2.5-5.5 5-9Z" />
+            <path d="M12 12v9" />
+          </svg>
+          <span class="pill-label" data-en="Petals" data-te="పుష్పవృష్టి">Petals</span>
+        </button>
+
+        <button type="button" id="audioToggleBtn" class="icon-pill song-pill" title="Play Srirasthu Subhamasthu background melody" aria-label="Play Srirasthu Subhamasthu background melody" aria-pressed="false">
+          <span class="eq-bars" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span class="pill-label" data-en="Srirasthu Song" data-te="శ్రీరస్తు పాట">Srirasthu Song</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Side Chapter Rail (Desktop) -->
+  <nav class="chapter-rail" aria-label="Invitation sections">
+    <a href="#sec-blessings" class="rail-dot active" data-section="sec-blessings">
+      <span class="rail-tip" data-en="Royal Welcome" data-te="స్వాగతం">Royal Welcome</span>
+    </a>
+    <a href="#sec-couple" class="rail-dot" data-section="sec-couple">
+      <span class="rail-tip" data-en="The Union" data-te="వధూవరులు">The Union</span>
+    </a>
+    <a href="#sec-countdown" class="rail-dot" data-section="sec-countdown">
+      <span class="rail-tip" data-en="Sumuhurtham" data-te="ముహూర్తం">Sumuhurtham</span>
+    </a>
+    <a href="#sec-events" class="rail-dot" data-section="sec-events">
+      <span class="rail-tip" data-en="Ceremonies" data-te="కార్యక్రమాలు">Ceremonies</span>
+    </a>
+    <a href="#sec-saptapadi" class="rail-dot" data-section="sec-saptapadi">
+      <span class="rail-tip" data-en="Saptapadi" data-te="సప్తపది">Saptapadi</span>
+    </a>
+    <a href="#sec-bless" class="rail-dot" data-section="sec-bless">
+      <span class="rail-tip" data-en="Deepam &amp; Wishes" data-te="దీపం &amp; ఆశీస్సులు">Deepam &amp; Wishes</span>
+    </a>
+  </nav>
+
+  <!-- Main Royal Parchment Scroll -->
+  <main id="invitationMain" class="invitation-wrapper">
+    <div class="sacred-frame">
+      <!-- Ornate Filigree Corner Mandalas -->
+      <svg class="corner-filigree corner-tl" viewBox="0 0 80 80" aria-hidden="true"><path d="M6 74 V26 C6 14 14 6 26 6 H74 M14 64 V28 C14 19 19 14 28 14 H64 M22 22 C32 22 40 14 40 6 M22 22 C22 32 14 40 6 40" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <svg class="corner-filigree corner-tr" viewBox="0 0 80 80" aria-hidden="true"><path d="M6 74 V26 C6 14 14 6 26 6 H74 M14 64 V28 C14 19 19 14 28 14 H64 M22 22 C32 22 40 14 40 6 M22 22 C22 32 14 40 6 40" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <svg class="corner-filigree corner-bl" viewBox="0 0 80 80" aria-hidden="true"><path d="M6 74 V26 C6 14 14 6 26 6 H74 M14 64 V28 C14 19 19 14 28 14 H64 M22 22 C32 22 40 14 40 6 M22 22 C22 32 14 40 6 40" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <svg class="corner-filigree corner-br" viewBox="0 0 80 80" aria-hidden="true"><path d="M6 74 V26 C6 14 14 6 26 6 H74 M14 64 V28 C14 19 19 14 28 14 H64 M22 22 C32 22 40 14 40 6 M22 22 C22 32 14 40 6 40" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+
+      <!-- Top Mango Leaf Border -->
+      <div class="top-toranam" aria-hidden="true">
+        <svg viewBox="0 0 1000 44" preserveAspectRatio="none">
+          <g id="mainToranamPattern"></g>
+        </svg>
+      </div>
+
+      <!-- SECTION 1: ROYAL MANDAPAM HERO -->
+      <section id="sec-blessings" class="hero-section scroll-section" data-chapter="1" data-title-en="Royal Welcome" data-title-te="శుభ స్వాగతం">
+        <div class="mandapam-arch">
+          <div class="invocations-row anim-rise">
+            <span data-en="Srirasthu" data-te="శ్రీరస్తు">Srirasthu</span>
+            <span class="lotus-sep" aria-hidden="true">✿</span>
+            <span data-en="Subhamasthu" data-te="శుభమస్తు">Subhamasthu</span>
+            <span class="lotus-sep" aria-hidden="true">✿</span>
+            <span data-en="Avighnamasthu" data-te="అవిఘ్నమస్తు">Avighnamasthu</span>
+          </div>
+
+          <div class="ganesha-hero parallax-item" data-speed="0.09">
+            <div class="ganesha-orbit" aria-hidden="true"></div>
+            <img
+              src="assets/ganesha-medallion.jpg"
+              alt="Sri Ganesha Medallion"
+              class="ganesha-hero-img blend-ivory"
+            />
+          </div>
+
+          <p class="subtitle-tag anim-rise" data-en="Modukuru Family Wedding Invitation" data-te="మోదుకూరు వారి వివాహ మహోత్సవ ఆహ్వాన శుభపత్రిక">
+            Modukuru Family Wedding Invitation
+          </p>
+
+          <!-- Sweeping Calligraphic Headline -->
+          <h1 class="royal-hero-title anim-bloom">
+            <span class="shimmer-name">Karthik</span>
+            <span class="hero-amp">&amp;</span>
+            <span class="shimmer-name">Tanuja</span>
+          </h1>
+
+          <div class="hero-date-ribbon anim-rise">
+            <span class="ribbon-line"></span>
+            <span data-en="Friday, 12th February 2027 • 11:03 AM • Hyderabad" data-te="శుక్రవారము, ది. 12-02-2027 • ఉదయం 11-03 ని॥ • హైదరాబాద్">
+              Friday, 12th February 2027 • 11:03 AM • Hyderabad
+            </span>
+            <span class="ribbon-line"></span>
+          </div>
+
+          <!-- Tanjore Divine Couple Portrait Cameo (Page 4 homage) -->
+          <figure class="divine-portrait-cameo anim-bloom">
+            <div class="cameo-gold-ring">
+              <img
+                src="assets/divine-portrait.jpg"
+                alt="Traditional Tanjore painting of divine Lord Venkateswara and Goddess Padmavati"
+                class="cameo-img blend-ivory"
+              />
+            </div>
+            <figcaption class="sloka-banner" lang="te">
+              శ్లో॥ శ్రీరస్తు రమ్య జనకస్య పుత్రీ | సీతాంగన సుందర కోమలాంగీ<br />
+              భూగర్భ జాత భువనైక మాతః | వధూవరాభ్యాం వరదా భవంతు॥
+            </figcaption>
+          </figure>
+
+          <!-- Personalized Guest Cartouche -->
+          <div id="guestCardBanner" class="guest-card-banner anim-rise">
+            <span class="guest-to-label" data-en="To, Smt. &amp; Sri" data-te="శ్రీమతి &amp; శ్రీ">To, Smt. &amp; Sri</span>
+            <span id="guestDisplayName" class="guest-display-name" data-en="Near &amp; Dear Family &amp; Friends" data-te="ఆత్మీయ బంధుమిత్రులందరికి">
+              Near &amp; Dear Family &amp; Friends
+            </span>
+          </div>
+
+          <a href="#sec-couple" class="scroll-cue" aria-label="Scroll to see the couple">
+            <span class="cue-text" data-en="Scroll to Unfold the Celebration" data-te="శుభలేఖను చూడటానికి క్రిందికి స్క్రోల్ చేయండి">
+              Scroll to Unfold the Celebration
+            </span>
+            <span class="cue-arrow" aria-hidden="true"></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- SECTION 2: THE UNION & DIVINE SWING -->
+      <section id="sec-couple" class="couple-section scroll-section" data-chapter="2" data-title-en="The Union" data-title-te="వధూవరులు">
+        <div class="hosts-block anim-rise">
+          <p class="section-eyebrow" data-en="With Divine Blessings &amp; Family Joy" data-te="పెద్దల ఆశీస్సులతో">
+            With Divine Blessings &amp; Family Joy
+          </p>
+          <h2
+            class="hosts-names"
+            data-en="Sri Modukuru Venkata Ananda Rao &ndash; Smt. Aruna Kumari"
+            data-te="శ్రీ మోదుకూరు వెంకట ఆనందరావు &ndash; శ్రీమతి అరుణ కుమారి"
+          >
+            Sri Modukuru Venkata Ananda Rao &ndash; Smt. Aruna Kumari
+          </h2>
+          <p
+            class="hosts-invite-copy"
+            data-en="We cordially invite you with family &amp; friends to grace the auspicious occasion of the marriage of our elder son"
+            data-te="దంపతుల ప్రథమ పుత్రుని వివాహ శుభకార్యమునకు తామెల్లరూ కుటుంబ సపరివార సమేతంగా విచ్చేసి నూతన వధూవరులను ఆశీర్వదించవలెనని కోరుచున్నాము"
+          >
+            We cordially invite you with family &amp; friends to grace the auspicious occasion of the marriage of our elder son
+          </p>
+        </div>
+
+        <!-- Bride & Groom Showcase with 3D tilt & Dual-Monogram Crest -->
+        <div class="couple-showcase">
+          <article class="person-card groom-card tilt-card anim-left">
+            <div class="card-foil" aria-hidden="true"></div>
+            <span class="role-chip" data-en="The Groom" data-te="వరుడు">The Groom</span>
+            <span class="honorific" data-en="Chi." data-te="చి॥">Chi.</span>
+            <h3
+              class="person-full-name"
+              data-en="Sai Venkata Rahul Karthik"
+              data-te="సాయి వెంకట రాహుల్ కార్తీక్"
+            >
+              Sai Venkata Rahul Karthik
+            </h3>
+            <p class="person-degrees">B.Tech., M.S.</p>
+            <p class="person-nickname" data-en="(Karthik)" data-te="(కార్తీక్)">(Karthik)</p>
+          </article>
+
+          <div class="jeelakarra-divider anim-bloom" aria-hidden="true">
+            <div class="divider-line"></div>
+            <div class="sacred-knot">
+              <span class="monogram-crest">K<span class="crest-heart">♥</span>T</span>
+              <span class="knot-word" data-en="weds" data-te="వివాహము">weds</span>
+            </div>
+            <div class="divider-line"></div>
+          </div>
+
+          <article class="person-card bride-card tilt-card anim-right">
+            <div class="card-foil" aria-hidden="true"></div>
+            <span class="role-chip bride-chip" data-en="The Bride" data-te="వధువు">The Bride</span>
+            <span class="honorific" data-en="Chi.La.Sow." data-te="చి॥ల॥సౌ॥">Chi.La.Sow.</span>
+            <h3
+              class="person-full-name"
+              data-en="Durga Lakshmi Tanuja"
+              data-te="దుర్గా లక్ష్మి తనూజ"
+            >
+              Durga Lakshmi Tanuja
+            </h3>
+            <p class="person-degrees">B.Tech.</p>
+            <p class="person-nickname" data-en="(Tanuja)" data-te="(తనూజ)">(Tanuja)</p>
+            <p
+              class="bride-parents"
+              data-en="D/o Sri Swarna Venkata Ramana Rao &ndash; Smt. Sailaja (late), Hyderabad"
+              data-te="(హైదరాబాద్ వాస్తవ్యులు శ్రీ స్వర్ణ వెంకట రమణారావు &ndash; శ్రీమతి శైలజ (లేటు) గార్ల పుత్రిక)"
+            >
+              D/o Sri Swarna Venkata Ramana Rao &ndash; Smt. Sailaja (late), Hyderabad
+            </p>
+          </article>
+        </div>
+
+        <!-- Cute Animated Telugu Bride & Groom Figures -->
+        <div id="cuteCoupleStage" class="cute-couple-stage anim-bloom" role="button" tabindex="0" aria-label="Tap to celebrate with cute animated Karthik and Tanuja">
+          <div class="stage-sky-sparkles" aria-hidden="true">
+            <span class="spark s1">✦</span>
+            <span class="spark s2">♥</span>
+            <span class="spark s3">✿</span>
+            <span class="spark s4">♥</span>
+            <span class="spark s5">✦</span>
+          </div>
+
+          <div class="song-lyrics-ribbon" aria-live="polite">
+            <span class="note-icon" aria-hidden="true">♪</span>
+            <span id="songRibbonText" data-en="శ్రీరస్తు • శుభమస్తు • నూతన వధూవరులకు శుభాకాంక్షలు" data-te="శ్రీరస్తు • శుభమస్తు • నూతన వధూవరులకు శుభాకాంక్షలు">
+              శ్రీరస్తు • శుభమస్తు • నూతన వధూవరులకు శుభాకాంక్షలు
+            </span>
+          </div>
+
+          <svg viewBox="0 0 380 230" class="cute-couple-svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="groomSilk" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fffdf8" />
+                <stop offset="100%" stop-color="#f3e1bd" />
+              </linearGradient>
+              <linearGradient id="brideSaree" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#a81d25" />
+                <stop offset="100%" stop-color="#6e1016" />
+              </linearGradient>
+              <linearGradient id="goldTrim" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#f3d277" />
+                <stop offset="50%" stop-color="#d49b27" />
+                <stop offset="100%" stop-color="#f3d277" />
+              </linearGradient>
+            </defs>
+
+            <!-- Soft Mandapam Floor Shadow -->
+            <ellipse cx="190" cy="206" rx="135" ry="12" fill="rgba(139, 30, 36, 0.1)" />
+
+            <!-- Floating Hearts Between Couple -->
+            <g class="couple-hearts">
+              <path class="ch h1" d="M190 92 C190 87 183 84 180 88 C177 84 170 87 170 92 C170 98 180 105 180 105 C180 105 190 98 190 92 Z" fill="#c82333" />
+              <path class="ch h2" d="M204 72 C204 68 199 66 197 69 C195 66 190 68 190 72 C190 76 197 81 197 81 C197 81 204 76 204 72 Z" fill="#d97706" />
+              <path class="ch h3" d="M178 60 C178 57 174 55 172 58 C170 55 166 57 166 60 C166 64 172 68 172 68 C172 68 178 64 178 60 Z" fill="#e11d48" />
+            </g>
+
+            <!-- CUTE GROOM: KARTHIK -->
+            <g id="groomFigure" class="groom-figure">
+              <!-- Feet / Juttis -->
+              <ellipse cx="105" cy="200" rx="11" ry="5" fill="#7c2d12" />
+              <ellipse cx="132" cy="200" rx="11" ry="5" fill="#7c2d12" />
+              <!-- Pancha (Dhoti) -->
+              <path d="M92 145 H145 L149 197 H90 Z" fill="url(#groomSilk)" stroke="#c6932b" stroke-width="1.5" />
+              <path d="M90 191 H149" stroke="#8b1e24" stroke-width="4" />
+              <path d="M119 145 V197" stroke="#d4af37" stroke-width="1.2" stroke-dasharray="3 2" />
+              <!-- Kurta Torso -->
+              <path d="M88 102 C88 94 148 94 148 102 L151 148 H86 Z" fill="url(#groomSilk)" stroke="#d4af37" stroke-width="1.6" />
+              <!-- Crimson & Gold Kanduva (Shawl) -->
+              <path d="M94 98 C108 116 122 130 144 136 L146 146 C118 140 100 124 88 104 Z" fill="#8b1e24" stroke="#e5c158" stroke-width="1.2" />
+              <!-- Jasmine & Rose Garland -->
+              <path class="figure-garland" d="M100 100 Q118 134 136 100" fill="none" stroke="#fffef7" stroke-width="7" stroke-linecap="round" />
+              <path class="figure-garland" d="M100 100 Q118 134 136 100" fill="none" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" />
+              <!-- Arms -->
+              <path d="M88 106 Q75 124 88 138" fill="none" stroke="#eab68a" stroke-width="9" stroke-linecap="round" />
+              <path class="groom-wave-arm" d="M148 106 Q165 114 168 128" fill="none" stroke="#eab68a" stroke-width="9" stroke-linecap="round" />
+              <!-- Neck & Head -->
+              <rect x="111" y="84" width="14" height="14" rx="5" fill="#e5ac7c" />
+              <circle cx="118" cy="62" r="28" fill="#f3be93" stroke="#d99b6c" stroke-width="1.2" />
+              <!-- Ears -->
+              <circle cx="90" cy="64" r="5" fill="#eab68a" />
+              <circle cx="146" cy="64" r="5" fill="#eab68a" />
+              <!-- Cute Hair -->
+              <path d="M89 58 C88 32 148 30 147 58 C142 44 126 42 118 45 C106 42 94 46 89 58 Z" fill="#2c1d18" />
+              <!-- Golden Basikam on Forehead -->
+              <rect x="103" y="42" width="30" height="5" rx="2.5" fill="url(#goldTrim)" />
+              <circle cx="118" cy="44.5" r="3" fill="#8b1e24" stroke="#fff2c4" stroke-width="1" />
+              <!-- Namam / Tilak -->
+              <path d="M118 49 V56" stroke="#8b1e24" stroke-width="2" stroke-linecap="round" />
+              <!-- Cute Blinking Eyes -->
+              <g class="cute-eyes">
+                <circle cx="107" cy="63" r="3.4" fill="#261712" />
+                <circle cx="129" cy="63" r="3.4" fill="#261712" />
+                <circle cx="108.2" cy="61.8" r="1.1" fill="#ffffff" />
+                <circle cx="130.2" cy="61.8" r="1.1" fill="#ffffff" />
+              </g>
+              <!-- Rosy Cheeks & Smile -->
+              <ellipse cx="99" cy="70" rx="4.5" ry="2.5" fill="rgba(225, 29, 72, 0.25)" />
+              <ellipse cx="137" cy="70" rx="4.5" ry="2.5" fill="rgba(225, 29, 72, 0.25)" />
+              <path d="M111 74 Q118 81 125 74" fill="none" stroke="#7c2d12" stroke-width="2.2" stroke-linecap="round" />
+            </g>
+
+            <!-- CUTE BRIDE: TANUJA -->
+            <g id="brideFigure" class="bride-figure">
+              <!-- Jasmine Pula Jada (Flower Braid) swaying behind -->
+              <g class="pula-jada">
+                <path d="M276 74 Q292 108 282 146" fill="none" stroke="#231612" stroke-width="9" stroke-linecap="round" />
+                <circle cx="280" cy="84" r="4.5" fill="#fffdf8" stroke="#e2d5b5" stroke-width="0.8" />
+                <circle cx="284" cy="98" r="4.5" fill="#fffdf8" stroke="#e2d5b5" stroke-width="0.8" />
+                <circle cx="286" cy="112" r="4.5" fill="#fffdf8" stroke="#e2d5b5" stroke-width="0.8" />
+                <circle cx="285" cy="126" r="4" fill="#fffdf8" stroke="#e2d5b5" stroke-width="0.8" />
+                <circle cx="282" cy="140" r="4" fill="#f59e0b" />
+              </g>
+              <!-- Feet / Anklets -->
+              <ellipse cx="246" cy="200" rx="9" ry="4.5" fill="#f3be93" />
+              <ellipse cx="272" cy="200" rx="9" ry="4.5" fill="#f3be93" />
+              <!-- Pattu Saree Skirt -->
+              <path d="M234 140 H284 L294 198 H226 Z" fill="url(#brideSaree)" stroke="#d4af37" stroke-width="1.5" />
+              <!-- Saree Zari Border & Pleats -->
+              <path d="M227 190 H293" stroke="url(#goldTrim)" stroke-width="5" />
+              <path d="M255 142 L251 196 M263 142 L265 196" stroke="#e5c158" stroke-width="1" opacity="0.7" />
+              <!-- Blouse & Pallu -->
+              <path d="M235 102 C235 95 283 95 283 102 L285 142 H233 Z" fill="#1f5132" stroke="#d4af37" stroke-width="1.5" />
+              <path d="M236 102 L282 138 L284 143 L234 114 Z" fill="url(#brideSaree)" stroke="#e5c158" stroke-width="1" />
+              <!-- Golden Vaddanam Waistbelt -->
+              <rect x="233" y="138" width="52" height="5" rx="2.5" fill="url(#goldTrim)" />
+              <!-- Jasmine & Rose Garland + Gold Haarams -->
+              <path class="figure-garland" d="M243 101 Q259 132 275 101" fill="none" stroke="#fffef7" stroke-width="6.5" stroke-linecap="round" />
+              <path class="figure-garland" d="M243 101 Q259 132 275 101" fill="none" stroke="#e11d48" stroke-width="2.2" stroke-dasharray="2 7" stroke-linecap="round" />
+              <!-- Arms with Bangles -->
+              <path class="bride-wave-arm" d="M235 107 Q216 116 212 128" fill="none" stroke="#f3be93" stroke-width="8.5" stroke-linecap="round" />
+              <path d="M283 107 Q295 124 283 138" fill="none" stroke="#f3be93" stroke-width="8.5" stroke-linecap="round" />
+              <!-- Neck & Head -->
+              <rect x="252" y="84" width="14" height="14" rx="5" fill="#eab68a" />
+              <circle cx="259" cy="62" r="27" fill="#f6c79e" stroke="#d99b6c" stroke-width="1.2" />
+              <!-- Gold Jhumkas -->
+              <circle cx="231" cy="69" r="4.5" fill="#d4af37" />
+              <circle cx="287" cy="69" r="4.5" fill="#d4af37" />
+              <!-- Hair & Jasmine Crown -->
+              <path d="M231 60 C231 32 287 32 287 60 C281 44 268 42 259 45 C249 42 237 45 231 60 Z" fill="#231612" />
+              <path d="M234 48 Q259 34 284 48" fill="none" stroke="#fffdf8" stroke-width="5" stroke-dasharray="1 6" stroke-linecap="round" />
+              <!-- Papidi Billa & Basikam -->
+              <circle cx="259" cy="43" r="3.5" fill="#e5c158" stroke="#8b1e24" stroke-width="1" />
+              <circle cx="259" cy="54" r="2.2" fill="#b91c1c" />
+              <!-- Cute Blinking Eyes -->
+              <g class="cute-eyes">
+                <circle cx="248" cy="63" r="3.4" fill="#261712" />
+                <circle cx="270" cy="63" r="3.4" fill="#261712" />
+                <circle cx="249.2" cy="61.8" r="1.1" fill="#ffffff" />
+                <circle cx="271.2" cy="61.8" r="1.1" fill="#ffffff" />
+              </g>
+              <!-- Rosy Cheeks & Smile -->
+              <ellipse cx="240" cy="70" rx="4.5" ry="2.5" fill="rgba(225, 29, 72, 0.28)" />
+              <ellipse cx="278" cy="70" rx="4.5" ry="2.5" fill="rgba(225, 29, 72, 0.28)" />
+              <path d="M252 74 Q259 80 266 74" fill="none" stroke="#8b1e24" stroke-width="2.1" stroke-linecap="round" />
+            </g>
+          </svg>
+
+          <p class="cute-couple-caption">
+            <span data-en="Tap Karthik &amp; Tanuja to shower blessings ♥" data-te="కార్తీక్ &amp; తనూజలపై నొక్కి ఆశీస్సులు కురిపించండి ♥">
+              Tap Karthik &amp; Tanuja to shower blessings ♥
+            </span>
+          </p>
+        </div>
+
+        <!-- Divine Swing & Temple Artwork -->
+        <figure class="artwork-frame anim-bloom">
+          <div class="artwork-parallax-box">
+            <img
+              src="assets/divine-swing.jpg"
+              alt="Traditional illustration of Lord Venkateswara and Goddess Lakshmi on a floral swing beside a temple gopuram"
+              class="artwork-img blend-ivory parallax-zoom"
+              loading="lazy"
+            />
+          </div>
+          <figcaption
+            class="artwork-caption"
+            data-en="Seeking the eternal blessings of Sri Lakshmi Narayana"
+            data-te="శ్రీ లక్ష్మీనారాయణుల దివ్యాశీస్సులతో..."
+          >
+            Seeking the eternal blessings of Sri Lakshmi Narayana
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- SECTION 3: ROYAL VELVET COUNTDOWN BANNER -->
+      <section id="sec-countdown" class="countdown-section scroll-section anim-bloom" data-chapter="3" data-title-en="Sumuhurtham" data-title-te="సుముహూర్తం" aria-label="Countdown to Sumuhurtham">
+        <div class="velvet-countdown-panel">
+          <p
+            class="section-kicker"
+            data-en="Counting Down to the Sacred Sumuhurtham"
+            data-te="శుభ ముహూర్తానికి మిగిలిన సమయం"
+          >
+            Counting Down to the Sacred Sumuhurtham
+          </p>
+          <p class="countdown-subdate" data-en="Friday, 12th February 2027 • 11:03 AM IST" data-te="శుక్రవారము, ది. 12-02-2027 • ఉదయం గం॥ 11-03 ని॥లకు">
+            Friday, 12th February 2027 • 11:03 AM IST
+          </p>
+
+          <div id="countdownGrid" class="countdown-grid">
+            <div class="count-tile tilt-card">
+              <span id="cdDays" class="count-num">--</span>
+              <span class="count-label" data-en="Days" data-te="రోజులు">Days</span>
+            </div>
+            <div class="count-tile tilt-card">
+              <span id="cdHours" class="count-num">--</span>
+              <span class="count-label" data-en="Hours" data-te="గంటలు">Hours</span>
+            </div>
+            <div class="count-tile tilt-card">
+              <span id="cdMins" class="count-num">--</span>
+              <span class="count-label" data-en="Minutes" data-te="నిమిషాలు">Minutes</span>
+            </div>
+            <div class="count-tile tilt-card">
+              <span id="cdSecs" class="count-num">--</span>
+              <span class="count-label" data-en="Seconds" data-te="సెకన్లు">Seconds</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: TEMPLE-ARCH CEREMONY TIMELINE -->
+      <section id="sec-events" class="events-section scroll-section" data-chapter="4" data-title-en="Ceremonies" data-title-te="శుభకార్యక్రమాలు" aria-label="Ceremony Schedule and Venues">
+        <h2
+          class="section-heading anim-rise"
+          data-en="Auspicious Ceremonies"
+          data-te="శుభకార్యక్రమాల వివరాలు"
+        >
+          Auspicious Ceremonies
+        </h2>
+
+        <div class="timeline-wrapper">
+          <div class="timeline-spine" aria-hidden="true">
+            <div id="timelineFill" class="timeline-spine-fill"></div>
+          </div>
+
+          <!-- Event 1: Sumuhurtham -->
+          <div class="timeline-row timeline-left">
+            <div class="timeline-node" aria-hidden="true">
+              <span>1</span>
+            </div>
+            <article class="event-card arch-card primary-event tilt-card anim-left">
+              <div class="card-foil" aria-hidden="true"></div>
+              <div class="hanging-lamp" aria-hidden="true">
+                <svg viewBox="0 0 40 44" width="34" height="38">
+                  <line x1="20" y1="0" x2="20" y2="16" stroke="#b47812" stroke-width="1.6" />
+                  <path d="M12 24 H28 L25 32 H15 Z" fill="#c6932b" />
+                  <ellipse cx="20" cy="24" rx="9" ry="2.5" fill="#e5c158" />
+                  <path class="lamp-flame" d="M20 12 C23 16 23 21 20 23 C17 21 17 16 20 12 Z" fill="#f59e0b" />
+                </svg>
+              </div>
+              <div class="event-badge" data-en="Day 1 • The Wedding" data-te="మొదటి రోజు • వివాహం">
+                Day 1 • The Wedding
+              </div>
+              <h3 class="event-title" data-en="Sumuhurtham" data-te="సుముహూర్తము">Sumuhurtham</h3>
+
+              <div class="event-datetime">
+                <p class="event-date" data-en="Friday, 12th February 2027" data-te="ది. 12-02-2027, శుక్రవారము">
+                  Friday, 12th February 2027
+                </p>
+                <p class="event-time" data-en="At 11:03 AM" data-te="ఉదయం గం॥ 11-03 ని॥లకు">
+                  At 11:03 AM
+                </p>
+              </div>
+
+              <div class="panchangam-note" lang="te">
+                స్వస్తిశ్రీ చాంద్రమానేన శ్రీ పరాభవ నామ సంవత్సర మాఘ శుక్ల పక్ష షష్ఠి శుక్రవారము, అశ్విని నక్షత్రయుక్త మేష లగ్న పుష్కరాంశము నందు
+              </div>
+
+              <div class="event-venue">
+                <span class="venue-label" data-en="Kalyana Vedika (Venue)" data-te="కళ్యాణ వేదిక">
+                  Kalyana Vedika (Venue)
+                </span>
+                <p
+                  class="venue-name"
+                  data-en="Sri Srinivasa Function Hall"
+                  data-te="శ్రీ శ్రీనివాస ఫంక్షన్ హాల్"
+                >
+                  Sri Srinivasa Function Hall
+                </p>
+                <p
+                  class="venue-address"
+                  data-en="New Nagole Main Road, Kothapet, Hyderabad"
+                  data-te="న్యూ నాగోల్ మెయిన్ రోడ్, కొత్తపేట, హైదరాబాద్"
+                >
+                  New Nagole Main Road, Kothapet, Hyderabad
+                </p>
+              </div>
+
+              <div class="event-actions">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Sri+Srinivasa+Function+Hall+New+Nagole+Main+Road+Kothapet+Hyderabad"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-action btn-map"
+                >
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
+                    <circle cx="12" cy="11" r="2.2" />
+                  </svg>
+                  <span data-en="Open in Maps" data-te="మ్యాప్ చూడండి">Open in Maps</span>
+                </a>
+
+                <button
+                  type="button"
+                  class="btn-action btn-cal"
+                  data-calendar="marriage"
+                >
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <path d="M16 2v4M8 2v4M3 10h18" />
+                  </svg>
+                  <span data-en="Add to Calendar" data-te="క్యాలెండర్‌లో సేవ్">Add to Calendar</span>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Event 2: Vratham & Reception -->
+          <div class="timeline-row timeline-right">
+            <div class="timeline-node node-forest" aria-hidden="true">
+              <span>2</span>
+            </div>
+            <article class="event-card arch-card tilt-card anim-right">
+              <div class="card-foil" aria-hidden="true"></div>
+              <div class="hanging-lamp" aria-hidden="true">
+                <svg viewBox="0 0 40 44" width="34" height="38">
+                  <line x1="20" y1="0" x2="20" y2="16" stroke="#b47812" stroke-width="1.6" />
+                  <path d="M12 24 H28 L25 32 H15 Z" fill="#c6932b" />
+                  <ellipse cx="20" cy="24" rx="9" ry="2.5" fill="#e5c158" />
+                  <path class="lamp-flame" d="M20 12 C23 16 23 21 20 23 C17 21 17 16 20 12 Z" fill="#f59e0b" />
+                </svg>
+              </div>
+              <div class="event-badge secondary-badge" data-en="Day 2 • Blessings &amp; Feast" data-te="రెండవ రోజు • వ్రతం &amp; విందు">
+                Day 2 • Blessings &amp; Feast
+              </div>
+              <h3
+                class="event-title"
+                data-en="Sri Satyanarayana Swamy Vari Vratham &amp; Reception"
+                data-te="శ్రీ సత్యనారాయణ స్వామి వారి వ్రతం &amp; రిసెప్షన్"
+              >
+                Sri Satyanarayana Swamy Vari Vratham &amp; Reception
+              </h3>
+
+              <div class="event-datetime">
+                <p class="event-date" data-en="Saturday, 13th February 2027" data-te="ది. 13-02-2027, స్థిరవారము">
+                  Saturday, 13th February 2027
+                </p>
+                <ul class="sub-timings">
+                  <li>
+                    <strong data-en="Vratham:" data-te="వ్రతం :">Vratham:</strong>
+                    <span data-en="09:00 AM" data-te="ఉదయం 9-00 గంటలకు">09:00 AM</span>
+                  </li>
+                  <li>
+                    <strong data-en="Reception &amp; Lunch:" data-te="రిసెప్షన్ &amp; విందు :">Reception &amp; Lunch:</strong>
+                    <span data-en="12:00 PM onwards" data-te="మధ్యాహ్నం 12-00 గంటలకు">12:00 PM onwards</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="event-venue">
+                <span class="venue-label" data-en="Venue" data-te="వేదిక">Venue</span>
+                <p
+                  class="venue-name"
+                  data-en="Minerva Grand"
+                  data-te="మినర్వా గ్రాండ్"
+                >
+                  Minerva Grand
+                </p>
+                <p
+                  class="venue-address"
+                  data-en="Kompally, Hyderabad"
+                  data-te="కొంపల్లి, హైదరాబాద్"
+                >
+                  Kompally, Hyderabad
+                </p>
+              </div>
+
+              <div class="event-actions">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Minerva+Grand+Kompally+Hyderabad"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-action btn-map"
+                >
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
+                    <circle cx="12" cy="11" r="2.2" />
+                  </svg>
+                  <span data-en="Open in Maps" data-te="మ్యాప్ చూడండి">Open in Maps</span>
+                </a>
+
+                <button
+                  type="button"
+                  class="btn-action btn-cal"
+                  data-calendar="reception"
+                >
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <path d="M16 2v4M8 2v4M3 10h18" />
+                  </svg>
+                  <span data-en="Add to Calendar" data-te="క్యాలెండర్‌లో సేవ్">Add to Calendar</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: INTERACTIVE SAPTAPADI & PANIGRAHANA -->
+      <section id="sec-saptapadi" class="saptapadi-section scroll-section" data-chapter="5" data-title-en="Saptapadi" data-title-te="సప్తపది" aria-label="Saptapadi Traditional Verse">
+        <div class="saptapadi-grid">
+          <div class="saptapadi-art anim-left">
+            <img
+              src="assets/panigrahana.jpg"
+              alt="Traditional Kalamkari artwork of Panigrahana ceremony over sacred fire and Kalasham"
+              class="panigrahana-img blend-ivory parallax-item"
+              data-speed="0.06"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="saptapadi-poem-card anim-right">
+            <h2 class="poem-heading" lang="te">|| సప్తపది ||</h2>
+            <p class="poem-subtitle" data-en="Seven Sacred Steps — Scroll or Tap Each Step" data-te="వివాహ బంధపు ఏడు పవిత్ర అడుగులు">
+              Seven Sacred Steps — Scroll or Tap Each Step
+            </p>
+
+            <ol id="saptapadiStepper" class="saptapadi-lines" lang="te">
+              <li class="poem-lead step-item is-lit" data-step="0">ఒకరి వెంట ఒకరు</li>
+              <li class="step-item" data-step="1" data-meaning="7 sacred steps walked side by side">
+                <span class="p-num">7</span> అడుగులు నడిచి.....
+              </li>
+              <li class="step-item" data-step="2" data-meaning="6th sense of each other's heart & life">
+                <span class="p-num">6</span> వ ప్రాణంగా.....
+              </li>
+              <li class="step-item" data-step="3" data-meaning="5 elements woven into one shared home">
+                <span class="p-num">5</span> వ తనాన్ని మూటకట్టుకొని......
+              </li>
+              <li class="step-item" data-step="4" data-meaning="4 directions bearing witness">
+                <span class="p-num">4</span> దిక్కుల సాక్షిగా.....
+              </li>
+              <li class="step-item" data-step="5" data-meaning="3 sacred knots uniting two families">
+                <span class="p-num">3</span> ముళ్ళ బంధంతో....
+              </li>
+              <li class="step-item" data-step="6" data-meaning="2 lives walking forward as companions">
+                <span class="p-num">2</span> జీవితాలను
+              </li>
+              <li class="poem-finale step-item" data-step="7" data-meaning="1 eternal bond called Marriage">
+                <span class="p-num">1</span> చేసేది &ldquo;పెళ్ళి&rdquo;
+              </li>
+            </ol>
+
+            <p id="saptapadiFocusMeaning" class="saptapadi-focus-meaning">
+              7 sacred steps walked side by side
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: SACRED DEEPAM & AKSHATALU -->
+      <section id="sec-bless" class="akshatalu-section scroll-section anim-bloom" data-chapter="6" data-title-en="Deepam &amp; Wishes" data-title-te="దీపం &amp; ఆశీస్సులు" aria-label="Light a Deepam and Shower Akshatalu">
+        <div class="akshatalu-card">
+          <span class="akshatalu-badge" data-en="Virtual Blessings" data-te="ఆత్మీయ ఆశీర్వాదం">Virtual Blessings</span>
+          <h2 class="akshatalu-heading" data-en="Light a Sacred Deepam &amp; Shower Akshatalu" data-te="మంగళ దీపం వెలిగించి అక్షింతలు వేయండి">
+            Light a Sacred Deepam &amp; Shower Akshatalu
+          </h2>
+          <p
+            class="akshatalu-copy"
+            data-en="Tap the brass lamp or button below to ignite a blessing flame and shower golden turmeric rice &amp; flowers upon Karthik &amp; Tanuja."
+            data-te="క్రింది దీపాన్ని లేదా బటన్‌ను నొక్కి నూతన వధూవరులపై పసుపు అక్షింతలు, పుష్పవృష్టి కురిపించి మీ ఆశీస్సులను అందించండి."
+          >
+            Tap the brass lamp or button below to ignite a blessing flame and shower golden turmeric rice &amp; flowers upon Karthik &amp; Tanuja.
+          </p>
+
+          <!-- Interactive Brass Deepam (Kuthu Vilakku) -->
+          <button type="button" id="interactiveDeepam" class="deepam-stage" aria-label="Light the sacred brass lamp">
+            <span class="deepam-aura" aria-hidden="true"></span>
+            <svg viewBox="0 0 120 120" width="96" height="96" class="deepam-svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="brassGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f5d57a" />
+                  <stop offset="50%" stop-color="#c6932b" />
+                  <stop offset="100%" stop-color="#875d12" />
+                </linearGradient>
+                <radialGradient id="flameGlow" cx="50%" cy="65%" r="55%">
+                  <stop offset="0%" stop-color="#fffbeb" />
+                  <stop offset="45%" stop-color="#fbbf24" />
+                  <stop offset="100%" stop-color="#ea580c" />
+                </radialGradient>
+              </defs>
+              <!-- Flame -->
+              <path class="deepam-flame-outer" d="M60 14 C70 30 71 42 60 48 C49 42 50 30 60 14 Z" fill="url(#flameGlow)" />
+              <path class="deepam-flame-inner" d="M60 25 C64 33 65 40 60 45 C55 40 56 33 60 25 Z" fill="#fffef2" />
+              <!-- Wick -->
+              <rect x="58.5" y="45" width="3" height="6" rx="1.5" fill="#451a03" />
+              <!-- Bowl -->
+              <path d="M24 52 Q60 60 96 52 Q86 70 60 72 Q34 70 24 52 Z" fill="url(#brassGrad)" stroke="#78500c" stroke-width="1.2" />
+              <!-- Stem -->
+              <path d="M54 71 L51 94 H69 L66 71 Z" fill="url(#brassGrad)" />
+              <!-- Base -->
+              <ellipse cx="60" cy="96" rx="22" ry="6" fill="url(#brassGrad)" stroke="#78500c" stroke-width="1.2" />
+            </svg>
+            <span id="deepamStatusText" class="deepam-status" data-en="Tap Lamp to Light &amp; Bless" data-te="దీపం వెలిగించండి">
+              Tap Lamp to Light &amp; Bless
+            </span>
+          </button>
+
+          <div class="akshatalu-cta-row">
+            <button type="button" id="akshataluBtn" class="akshatalu-btn">
+              <span class="btn-shine" aria-hidden="true"></span>
+              <span data-en="✦ Shower Akshatalu &amp; Blessings" data-te="✦ అక్షింతలు &amp; ఆశీస్సులు పంపండి">
+                ✦ Shower Akshatalu &amp; Blessings
+              </span>
+            </button>
+            <div class="blessing-counter">
+              <strong id="blessingCount">108</strong>
+              <span data-en="Blessings Showered" data-te="ఆశీస్సులు అందినవి">Blessings Showered</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: FAMILY COMPLIMENTS, CONTACT & INVITE SHARE -->
+      <footer id="sec-footer" class="footer-section scroll-section anim-rise" data-chapter="7" data-title-en="Family &amp; Share" data-title-te="ఆహ్వానం &amp; షేర్">
+        <p
+          class="vinnapamu-text"
+          data-en="Your presence and warm blessings will double our joy as we celebrate this sacred union."
+          data-te="విన్నపము : తామెల్లరూ తప్పక విచ్చేసి నూతన వధూవరులను ఆశీర్వదించి మా ఆతిధ్యము స్వీకరించి మమ్మానందింపజేయ ప్రార్థన."
+        >
+          Your presence and warm blessings will double our joy as we celebrate this sacred union.
+        </p>
+
+        <div class="compliments-grid">
+          <div class="compliments-box tilt-card">
+            <h3 data-en="With Best Compliments From" data-te="అభినందనలతో...">With Best Compliments From</h3>
+            <p
+              data-en="Modukuru Venkata Nagamohana Rao, Modukuru Praveen Kumar &amp; Near &amp; Dear"
+              data-te="మోదుకూరు వెంకట నాగమోహనరావు, మోదుకూరు ప్రవీణ్ కుమార్ గార్లు మరియు బంధుమిత్రుల అభినందనలతో..."
+            >
+              Modukuru Venkata Nagamohana Rao, Modukuru Praveen Kumar &amp; Near &amp; Dear
+            </p>
+          </div>
+
+          <div class="compliments-box tilt-card">
+            <h3 data-en="Invited By" data-te="మీ ఆగమనాభిలాషులు">Invited By</h3>
+            <p
+              class="hosts-signoff"
+              data-en="Modukuru Venkata Ananda Rao &amp; Aruna Kumari"
+              data-te="మోదుకూరు వెంకట ఆనందరావు &ndash; శ్రీమతి అరుణ కుమారి"
+            >
+              Modukuru Venkata Ananda Rao &amp; Aruna Kumari
+            </p>
+            <p
+              class="home-address"
+              data-en="1-5-432/5/27/1, 5th Line, Ganesh Enclave, Old Alwal, Secunderabad"
+              data-te="1-5-432/5/27/1, 5వ లైన్, గణేష్ ఎన్‌క్లేవ్, పాత అల్వాల్, సికింద్రాబాద్."
+            >
+              1-5-432/5/27/1, 5th Line, Ganesh Enclave, Old Alwal, Secunderabad
+            </p>
+            <p class="phone-links">
+              <span data-en="Cell:" data-te="ఫోన్ :">Cell:</span>
+              <a href="tel:+919908207154">9908207154</a>,
+              <a href="tel:+917794928634">7794928634</a>
+            </p>
+          </div>
+        </div>
+
+        <!-- Family Personalizer / WhatsApp Share Utility -->
+        <div class="share-toolkit">
+          <details class="personalize-drawer">
+            <summary data-en="Personalize &amp; Share Invitation Link" data-te="అతిథి పేరుతో ఆహ్వాన లింక్ పంపండి">
+              Personalize &amp; Share Invitation Link
+            </summary>
+            <div class="drawer-body">
+              <p
+                class="drawer-hint"
+                data-en="Enter a guest's name to create a personalized invitation link (just like writing on the card cover):"
+                data-te="అతిథి పేరు నమోదు చేసి వారికి ప్రత్యేకమైన ఆహ్వాన లింక్‌ను పంపండి:"
+              >
+                Enter a guest's name to create a personalized invitation link (just like writing on the card cover):
+              </p>
+              <div class="personalize-form">
+                <input
+                  type="text"
+                  id="guestInput"
+                  placeholder="e.g. Sri Ramesh &amp; Family"
+                  aria-label="Guest name for personalized link"
+                />
+                <button type="button" id="applyGuestBtn" class="btn-small">Preview</button>
+                <button type="button" id="copyLinkBtn" class="btn-small btn-gold">Copy Link</button>
+                <a id="whatsappShareBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-small btn-wa">
+                  WhatsApp
+                </a>
+              </div>
+              <p id="shareFeedback" class="share-feedback" role="status" aria-live="polite"></p>
+            </div>
+          </details>
+        </div>
+
+        <p class="footer-blessing">
+          శ్రీరస్తు • శుభమస్తు • అవిఘ్నమస్తు
+        </p>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Interactive Bottom Scroll Dock -->
+  <aside id="scrollDock" class="scroll-dock" aria-label="Interactive scroll controls">
+    <div class="scroll-dock-pill">
+      <button type="button" id="prevSectionBtn" class="dock-btn" title="Previous section" aria-label="Previous section">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M18 15l-6-6-6 6" />
+        </svg>
+      </button>
+
+      <div class="dock-chapter-readout">
+        <span id="dockChapterCounter" class="dock-counter">1 / 7</span>
+        <span id="dockChapterName" class="dock-name">Royal Welcome</span>
+      </div>
+
+      <button type="button" id="nextSectionBtn" class="dock-btn dock-btn-primary" title="Scroll down to next section" aria-label="Scroll down to next section">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </button>
+
+      <span class="dock-divider" aria-hidden="true"></span>
+
+      <button type="button" id="autoScrollBtn" class="dock-pill-btn" aria-pressed="false" title="Toggle smooth story auto-scroll">
+        <span class="auto-dot" aria-hidden="true"></span>
+        <span id="autoScrollLabel" data-en="Auto Scroll" data-te="ఆటో స్క్రోల్">Auto Scroll</span>
+      </button>
+
+      <button type="button" id="snapToggleBtn" class="dock-pill-btn" aria-pressed="false" title="Toggle section-by-section snap scrolling">
+        <span id="snapLabel" data-en="Snap: Off" data-te="స్నాప్: ఆఫ్">Snap: Off</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- YouTube Background Audio Host (Video ID: osMXReitz0I) -->
+  <div id="ytAudioWrap" class="yt-audio-wrap" aria-hidden="true">
+    <div id="ytPlayerHost"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
