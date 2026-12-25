@@ -752,6 +752,7 @@
         cancelAnimationFrame(state.autoScrollRaf);
         state.autoScrollRaf = null;
       }
+      document.documentElement.style.scrollBehavior = "";
       autoScrollBtn?.classList.remove("is-active");
       autoScrollBtn?.setAttribute("aria-pressed", "false");
       if (state.snapEnabled) {
@@ -761,14 +762,16 @@
     }
 
     function startAutoScroll() {
-      if (state.autoScrollActive) return;
+      if (state.autoScrollActive || prefersReducedMotion) return;
       state.autoScrollActive = true;
       document.documentElement.classList.remove("snap-enabled");
+      document.documentElement.style.scrollBehavior = "auto";
       autoScrollBtn?.classList.add("is-active");
       autoScrollBtn?.setAttribute("aria-pressed", "true");
       updateDockLabels();
 
       let lastTs = performance.now();
+      let carry = 0;
       const step = (ts) => {
         if (!state.autoScrollActive) return;
         const dt = Math.min(0.05, (ts - lastTs) / 1000);
@@ -778,11 +781,19 @@
           stopAutoScroll();
           return;
         }
-        window.scrollBy(0, 64 * dt);
+        carry += 72 * dt;
+        const px = Math.floor(carry);
+        if (px >= 1) {
+          carry -= px;
+          window.scrollBy(0, px);
+        }
         state.autoScrollRaf = requestAnimationFrame(step);
       };
       state.autoScrollRaf = requestAnimationFrame(step);
     }
+
+    state.startAutoScroll = startAutoScroll;
+    state.stopAutoScroll = stopAutoScroll;
 
     autoScrollBtn?.addEventListener("click", () => {
       if (state.autoScrollActive) stopAutoScroll();
@@ -1087,6 +1098,12 @@
     setTimeout(() => {
       curtain.classList.add("opened");
     }, 1250);
+
+    setTimeout(() => {
+      if (window.scrollY < 10 && !state.autoScrollActive) {
+        state.startAutoScroll?.();
+      }
+    }, 1750);
   }
 
   /* ---------------------------------------------------------
